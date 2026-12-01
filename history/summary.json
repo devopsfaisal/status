@@ -5,11 +5,11 @@
     "icon": "https://faisal.host/assets/favicon.ico",
     "slug": "faisal-ansari-portfolio",
     "status": "down",
-    "uptime": "99.00%",
-    "uptimeDay": "99.75%",
-    "uptimeWeek": "99.96%",
-    "uptimeMonth": "99.99%",
-    "uptimeYear": "99.00%",
+    "uptime": "98.86%",
+    "uptimeDay": "87.98%",
+    "uptimeWeek": "98.28%",
+    "uptimeMonth": "99.61%",
+    "uptimeYear": "98.86%",
     "time": 921,
     "timeDay": 0,
     "timeWeek": 912,
@@ -18,7 +18,7 @@
     "dailyMinutesDown": {
       "2026-09-13": 288,
       "2026-09-12": 859,
-      "2026-12-01": 4
+      "2026-12-01": 173
     }
   },
   {
@@ -38,7 +38,7 @@
     "timeMonth": 0,
     "timeYear": 0,
     "dailyMinutesDown": {
-      "2026-12-01": 577,
+      "2026-12-01": 747,
       "2026-11-30": 1440,
       "2026-11-29": 1440,
       "2026-11-28": 1440,
@@ -138,7 +138,7 @@
     "timeMonth": 0,
     "timeYear": 0,
     "dailyMinutesDown": {
-      "2026-12-01": 577,
+      "2026-12-01": 747,
       "2026-11-30": 1440,
       "2026-11-29": 1440,
       "2026-11-28": 1440,
