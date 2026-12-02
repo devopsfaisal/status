@@ -6,10 +6,11 @@ sites:
   - name: Faisal Ansari Portfolio
     url: https://faisal.host
     icon: https://faisal.host/assets/favicon.ico
-  - name: Faisal Tech Notes & Docs
-    url: https://notes.faisal.host
-  - name: Faisal Engineering Blog
-    url: https://blog.faisal.host
+  # Coming Soon: re-enable once DNS & hosting are live
+  # - name: Faisal Tech Notes & Docs
+  #   url: https://notes.faisal.host
+  # - name: Faisal Engineering Blog
+  #   url: https://blog.faisal.host
 
 status-website:
   cname: status.faisal.host
