@@ -16,10 +16,6 @@
 
 name: Update Template CI
 on:
-  schedule:
-    - cron: "0 0 * * *"
-  repository_dispatch:
-    types: [update_template]
   workflow_dispatch:
 permissions: write-all
 concurrency:
@@ -31,6 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
+      CUSTOM_GH_PAT: ${{ secrets.GH_PAT }}
     steps:
       - name: Create GitHub App token
         id: app_token
@@ -43,14 +40,26 @@ jobs:
         if: ${{ always() }}
         shell: bash
         run: echo "GH_APP_PRIVATE_KEY=" >> "$GITHUB_ENV"
+      - name: Check workflow push permission token
+        id: auth_check
+        shell: bash
+        run: |
+          if [ -n "${{ steps.app_token.outputs.token }}" ] || [ -n "$CUSTOM_GH_PAT" ]; then
+            echo "has_token=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_token=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipping update-template because neither GH_PAT secret nor GitHub App token with workflows permission is configured."
+          fi
       - name: Checkout
+        if: steps.auth_check.outputs.has_token == 'true'
         uses: actions/checkout@v6
         with:
           ref: ${{ github.head_ref || github.ref_name }}
-          token: ${{ github.token }}
+          token: ${{ steps.app_token.outputs.token || secrets.GH_PAT }}
       - name: Update template
+        if: steps.auth_check.outputs.has_token == 'true'
         uses: upptime/uptime-monitor@master
         with:
           command: "update-template"
         env:
-          GH_PAT: ${{ github.token }}
+          GH_PAT: ${{ steps.app_token.outputs.token || secrets.GH_PAT }}
